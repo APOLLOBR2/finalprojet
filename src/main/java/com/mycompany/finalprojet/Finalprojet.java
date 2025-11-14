@@ -1,8 +1,8 @@
 package com.mycompany.finalprojet;
 
-import java.util.Scanner;   // Para ler a digitação do usuário
-import java.io.PrintWriter; // Para escrever no arquivo .txt
-import java.io.IOException; // Para lidar com possíveis erros de arquivo
+import java.util.Scanner;   
+import java.io.PrintWriter; 
+import java.io.IOException; 
 
 public class Finalprojet {
 
@@ -197,8 +197,8 @@ public class Finalprojet {
               
                 case 4:
                     System.out.println("saindo.");
-                    scanner.close(); // Fecha o leitor
-                    return; // Encerra o método 'main', fechando o programa
+                    scanner.close(); 
+                    return; 
                             
             
                 default:
