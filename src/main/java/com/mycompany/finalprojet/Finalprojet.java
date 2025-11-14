@@ -1,149 +1,143 @@
-package com.mycompany.finalprojet;
-
-import java.util.ArrayList; // Para "listas" de peças e serviços
 import java.util.Scanner;   // Para ler a digitação do usuário
 import java.io.PrintWriter; // Para escrever no arquivo .txt
 import java.io.IOException; // Para lidar com possíveis erros de arquivo
 
-/**
- * Classe "molde" para uma Peça.
- * (Fora da classe principal para facilitar a organização)
- */
-class Peça {
-    int codigo;
-    String nome;
-}
-
-/**
- * Classe "molde" para um Serviço.
- * Repare que ele "tem uma" Peça dentro dele.
- */
-class Serviço {
-    int codigo;
-    String descricao;
-    double valor;
-    Peça peçaUtilizada; // Armazena o objeto Peça inteiro
-}
-
-/**
- * Classe principal que contém o menu e toda a lógica.
- */
 public class Finalprojet {
 
     public static void main(String[] args) {
-        
-        // --- 1. Ferramentas Essenciais ---
-        
-        // O "leitor" do teclado
-        Scanner scanner = new Scanner(System.in); 
-        
-        // Nossas "gavetas" para guardar os objetos criados
-        ArrayList<Peça> listaDePeças = new ArrayList<>();
-        ArrayList<Serviço> listaDeServiços = new ArrayList<>();
-        
-        // Variável para guardar a escolha do menu
-        int opção = 0; 
 
-        // --- 2. ESTRUTURA DE REPETIÇÃO (O Menu) ---
-        // Vamos usar 'while(true)' que significa "repita para sempre"
-        // A única forma de sair é usar o 'break' (na opção 4)
+        // --- 1. Definição da Estrutura de Dados ---
         
+        // Definimos um limite máximo de itens que podemos cadastrar
+        final int MAX_ITENS = 100;
+
+        // Vetores paralelos para PEÇAS
+        // A Peça na posição [i] terá seu código em peçasCodigos[i] e nome em peçasNomes[i]
+        int[] peçasCodigos = new int[MAX_ITENS];
+        String[] peçasNomes = new String[MAX_ITENS];
+        int totalPeçasCadastradas = 0; // Contador de quantas peças já temos
+
+        // Vetores paralelos para SERVIÇOS
+        int[] serviçosCodigos = new int[MAX_ITENS];
+        String[] serviçosDescricoes = new String[MAX_ITENS];
+        double[] serviçosValores = new double[MAX_ITENS];
+        // Esta é a "chave estrangeira": armazena o CÓDIGO da peça usada
+        int[] serviçosPeçaCodigo = new int[MAX_ITENS];
+        int totalServiçosCadastrados = 0; // Contador de serviços
+
+        // --- 2. Ferramentas Essenciais ---
+        Scanner scanner = new Scanner(System.in);
+        int opção = 0;
+
+        // --- 3. ESTRUTURA DE REPETIÇÃO (O Menu) ---
+        // O loop 'while(true)' garante que o menu sempre volte a aparecer
         while (true) {
-            
-            // Exibe o menu principal
             System.out.println("\n=== Menu Oficina ===");
             System.out.println("1 - Cadastrar Peça");
             System.out.println("2 - Cadastrar Serviço");
             System.out.println("3 - Imprimir Serviços (Tela e TXT)");
             System.out.println("4 - Sair");
             System.out.print("Escolha uma opção: ");
-            
+
             opção = scanner.nextInt();
-            scanner.nextLine(); // --> Importante: "limpa" o Enter do teclado
-            
-            // --- 3. ESTRUTURA CONDICIONAL (A Escolha) ---
-            // 'switch' é como um 'if-else' gigante, perfeito para menus.
-            // "Baseado no valor da 'opção', faça..."
-            
+            scanner.nextLine(); // "Limpa" o Enter do teclado
+
+            // --- 4. ESTRUTURA CONDICIONAL (A Escolha) ---
             switch (opção) {
-                
+
                 // --- CASO 1: Cadastrar Peça ---
                 case 1:
                     System.out.println("--- 1. Cadastrar Peça ---");
                     
-                    // 1. Cria um objeto Peça "vazio"
-                    Peça novaPeça = new Peça();
+                    // Verifica se o vetor está cheio
+                    if (totalPeçasCadastradas >= MAX_ITENS) {
+                        System.out.println("!! ERRO: Limite máximo de peças atingido!");
+                        break;
+                    }
                     
-                    // 2. Preenche os dados
                     System.out.print("Digite o código da peça: ");
-                    novaPeça.codigo = scanner.nextInt();
+                    int novoCodigoPeça = scanner.nextInt();
                     scanner.nextLine(); // Limpa o Enter
                     
                     System.out.print("Digite o nome da peça: ");
-                    novaPeça.nome = scanner.nextLine();
+                    String novoNomePeça = scanner.nextLine();
                     
-                    // 3. Guarda na "gaveta" (lista)
-                    listaDePeças.add(novaPeça);
+                    // Salva os dados nos vetores paralelos, na próxima posição livre
+                    peçasCodigos[totalPeçasCadastradas] = novoCodigoPeça;
+                    peçasNomes[totalPeçasCadastradas] = novoNomePeça;
                     
-                    System.out.println("Peça '" + novaPeça.nome + "' cadastrada com sucesso!");
+                    // Atualiza o contador
+                    totalPeçasCadastradas++;
+                    
+                    System.out.println("Peça '" + novoNomePeça + "' cadastrada com sucesso!");
                     break; // Termina o 'case 1'
 
                 // --- CASO 2: Cadastrar Serviço ---
                 case 2:
                     System.out.println("--- 2. Cadastrar Serviço ---");
                     
-                    // REGRA: "Não pode cadastrar serviço sem peça"
-                    if (listaDePeças.isEmpty()) {
+                    // REGRA: "Não pode cadastrar serviço sem alguma peça utilizada"
+                    if (totalPeçasCadastradas == 0) {
                         System.out.println("!! ERRO: Cadastre pelo menos uma PEÇA antes de cadastrar um serviço.");
-                        break; // Sai do 'case 2' e volta ao menu
+                        break; // Volta ao menu
                     }
                     
-                    // 1. Cria o objeto Serviço "vazio"
-                    Serviço novoServiço = new Serviço();
+                    // Verifica se o vetor de serviços está cheio
+                    if (totalServiçosCadastrados >= MAX_ITENS) {
+                        System.out.println("!! ERRO: Limite máximo de serviços atingido!");
+                        break;
+                    }
 
-                    // 2. Preenche os dados do serviço
                     System.out.print("Digite o código do serviço: ");
-                    novoServiço.codigo = scanner.nextInt();
-                    scanner.nextLine(); // Limpa o Enter
+                    int novoCodigoServ = scanner.nextInt();
+                    scanner.nextLine();
                     
                     System.out.print("Digite a descrição: ");
-                    novoServiço.descricao = scanner.nextLine();
+                    String novaDescServ = scanner.nextLine();
                     
                     System.out.print("Digite o valor: ");
-                    novoServiço.valor = scanner.nextDouble();
-                    scanner.nextLine(); // Limpa o Enter
+                    double novoValorServ = scanner.nextDouble();
+                    scanner.nextLine();
 
-                    // 3. Lógica para escolher a Peça
+                    // REGRA: "Ao cadastrar um serviço deve-se exibir as peças cadastradas"
                     System.out.println("Peças cadastradas (Escolha uma):");
                     
-                    // REPETIÇÃO 'for-each' para mostrar todas as peças
-                    for (Peça p : listaDePeças) {
-                        System.out.println("  -> Cód: " + p.codigo + " | Nome: " + p.nome);
+                    // ESTRUTURA DE REPETIÇÃO 'for' para mostrar as peças
+                    for (int i = 0; i < totalPeçasCadastradas; i++) {
+                        System.out.println("  -> Cód: " + peçasCodigos[i] + " | Nome: " + peçasNomes[i]);
                     }
                     
                     System.out.print("Digite o CÓDIGO da peça utilizada: ");
-                    int codigoPeçaEscolhida = scanner.nextInt();
+                    int peçaCodigoEscolhido = scanner.nextInt();
                     scanner.nextLine();
 
-                    // 4. Encontrar a peça na lista
-                    Peça peçaEncontrada = null; // Começa "vazio"
+                    // REGRA: "...e nem com peça que não esteja cadastrada"
+                    // Precisamos validar se o código da peça existe
                     
-                    // REPETIÇÃO 'for-each' para procurar a peça
-                    for (Peça p : listaDePeças) {
-                        if (p.codigo == codigoPeçaEscolhida) {
-                            peçaEncontrada = p; // Achamos!
-                            break; // Para de procurar
+                    boolean peçaEncontrada = false;
+                    // ESTRUTURA DE REPETIÇÃO 'for' para procurar a peça
+                    for (int i = 0; i < totalPeçasCadastradas; i++) {
+                        // ESTRUTURA CONDICIONAL 'if' para verificar
+                        if (peçasCodigos[i] == peçaCodigoEscolhido) {
+                            peçaEncontrada = true;
+                            break; // Achou, pode parar de procurar
                         }
                     }
                     
-                    // 5. REGRA: "Não pode cadastrar com peça que não existe"
-                    if (peçaEncontrada == null) {
-                        System.out.println("!! ERRO: Peça não encontrada. Serviço NÃO cadastrado.");
+                    // ESTRUTURA CONDICIONAL 'if' para o resultado da busca
+                    if (peçaEncontrada) {
+                        // SUCESSO! Salva os dados
+                        serviçosCodigos[totalServiçosCadastrados] = novoCodigoServ;
+                        serviçosDescricoes[totalServiçosCadastrados] = novaDescServ;
+                        serviçosValores[totalServiçosCadastrados] = novoValorServ;
+                        serviçosPeçaCodigo[totalServiçosCadastrados] = peçaCodigoEscolhido; // Salva a "chave"
+                        
+                        // Atualiza o contador de serviços
+                        totalServiçosCadastrados++;
+                        System.out.println("Serviço cadastrado com sucesso!");
                     } else {
-                        // SUCESSO!
-                        novoServiço.peçaUtilizada = peçaEncontrada;
-                        listaDeServiços.add(novoServiço);
-                        System.out.println("Serviço de '" + novoServiço.descricao + "' cadastrado!");
+                        // FALHA!
+                        System.out.println("!! ERRO: Peça com código " + peçaCodigoEscolhido + " não encontrada. Serviço NÃO cadastrado.");
                     }
                     break; // Termina o 'case 2'
                     
@@ -151,22 +145,41 @@ public class Finalprojet {
                 case 3:
                     System.out.println("--- 3. Imprimir Serviços ---");
                     
-                    if (listaDeServiços.isEmpty()) {
+                    if (totalServiçosCadastrados == 0) {
                         System.out.println("Nenhum serviço para imprimir.");
                         break;
                     }
                     
-                    // Vamos usar um 'StringBuilder' para construir o texto
+                    // Usamos StringBuilder para "construir" o texto do relatório
                     StringBuilder relatorio = new StringBuilder();
                     
-                    // REPETIÇÃO para montar o texto
-                    for (Serviço s : listaDeServiços) {
+                    // ESTRUTURA DE REPETIÇÃO 'for' para cada serviço
+                    for (int i = 0; i < totalServiçosCadastrados; i++) {
+                        
+                        // 1. Pega os dados do serviço atual (i)
+                        int servCodigo = serviçosCodigos[i];
+                        String servDesc = serviçosDescricoes[i];
+                        double servValor = serviçosValores[i];
+                        int peçaCodigo = serviçosPeçaCodigo[i];
+                        
+                        // 2. Precisamos achar o NOME da peça a partir do CÓDIGO
+                        String peçaNome = "PEÇA NÃO ENCONTRADA"; // Valor padrão
+                        
+                        // REPETIÇÃO ANINHADA: Procura o nome da peça
+                        for (int j = 0; j < totalPeçasCadastradas; j++) {
+                            if (peçasCodigos[j] == peçaCodigo) {
+                                peçaNome = peçasNomes[j];
+                                break;
+                            }
+                        }
+                        
+                        // 3. Monta o texto para este serviço
                         relatorio.append("---------------------------------\n");
-                        relatorio.append("Serviço Cód: ").append(s.codigo).append("\n");
-                        relatorio.append("Descrição: ").append(s.descricao).append("\n");
-                        relatorio.append("Valor: R$ ").append(s.valor).append("\n");
-                        relatorio.append("Peça Usada: ").append(s.peçaUtilizada.nome)
-                                 .append(" (Cód: ").append(s.peçaUtilizada.codigo).append(")\n");
+                        relatorio.append("Serviço Cód: ").append(servCodigo).append("\n");
+                        relatorio.append("Descrição: ").append(servDesc).append("\n");
+                        relatorio.append("Valor: R$ ").append(servValor).append("\n");
+                        relatorio.append("Peça Usada: ").append(peçaNome)
+                                 .append(" (Cód: ").append(peçaCodigo).append(")\n");
                     }
                     relatorio.append("---------------------------------\n");
                     
@@ -176,7 +189,7 @@ public class Finalprojet {
                     // 2. Gerar .txt
                     try (PrintWriter writer = new PrintWriter("serviços.txt")) {
                         writer.print(relatorio.toString());
-                        System.out.println("\nArquivo 'serviços.txt' gerado com sucesso!");
+                        System.out.println("\nArquivo 'serviços.txt' gerado com sucesso na raiz do projeto!");
                     } catch (IOException e) {
                         System.out.println("\n!! ERRO ao gerar arquivo .txt: " + e.getMessage());
                     }
@@ -187,13 +200,12 @@ public class Finalprojet {
                 case 4:
                     System.out.println("Saindo do sistema... Até logo!");
                     scanner.close(); // Fecha o leitor
-                    return; // Termina o programa (sai do 'main')
-                            // Também poderíamos ter usado 'System.exit(0)'
-                    
+                    return; // Encerra o método 'main', fechando o programa
+                            
                 // --- 'else' do switch ---
                 default:
                     System.out.println("!! Opção inválida! Por favor, digite um número de 1 a 4.");
-                    break; // Termina o 'default'
+                    break;
             }
         }
     }
