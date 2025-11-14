@@ -10,7 +10,7 @@ public class Finalprojet {
 
         
         
-        //limite de item
+       
         final int limite_item = 100;
 
         // Vetores
@@ -18,7 +18,7 @@ public class Finalprojet {
         String[] peçasNomes = new String[limite_item];
         int totalPeçasCadastradas = 0; 
 
-        // Vetores 
+      
         int[] serviçosCodigos = new int[limite_item];
         String[] serviçosDescricoes = new String[limite_item];
         double[] serviçosValores = new double[limite_item];
@@ -144,7 +144,7 @@ public class Finalprojet {
                     System.out.println("--- 3. imprimir serviços ---");
                     
                     if (totalServiçosCadastrados == 0) {
-                        System.out.println("nenhum serviço para imprimir.");
+                        System.out.println("nao há nada pra imprimir.");
                         break;
                     }
                     
