@@ -1,3 +1,5 @@
+package com.mycompany.finalprojet;
+
 import java.util.Scanner;   // Para ler a digitação do usuário
 import java.io.PrintWriter; // Para escrever no arquivo .txt
 import java.io.IOException; // Para lidar com possíveis erros de arquivo
@@ -32,11 +34,11 @@ public class Finalprojet {
         // --- 3. ESTRUTURA DE REPETIÇÃO (O Menu) ---
         // O loop 'while(true)' garante que o menu sempre volte a aparecer
         while (true) {
-            System.out.println("\n=== Menu Oficina ===");
-            System.out.println("1 - Cadastrar Peça");
-            System.out.println("2 - Cadastrar Serviço");
-            System.out.println("3 - Imprimir Serviços (Tela e TXT)");
-            System.out.println("4 - Sair");
+            System.out.println("\n menu oficina");
+            System.out.println("1 - cadastrar peça");
+            System.out.println("2 - cadastrar serviço");
+            System.out.println("3 - imprimir serviços (Tela e TXT)");
+            System.out.println("4 - sair");
             System.out.print("Escolha uma opção: ");
 
             opção = scanner.nextInt();
@@ -47,19 +49,19 @@ public class Finalprojet {
 
                 // --- CASO 1: Cadastrar Peça ---
                 case 1:
-                    System.out.println("--- 1. Cadastrar Peça ---");
+                    System.out.println("--- 1. cadastrar peça ---");
                     
                     // Verifica se o vetor está cheio
                     if (totalPeçasCadastradas >= MAX_ITENS) {
-                        System.out.println("!! ERRO: Limite máximo de peças atingido!");
+                        System.out.println("muita peça atingida");
                         break;
                     }
                     
-                    System.out.print("Digite o código da peça: ");
+                    System.out.print("digite o codigo da peça: ");
                     int novoCodigoPeça = scanner.nextInt();
                     scanner.nextLine(); // Limpa o Enter
                     
-                    System.out.print("Digite o nome da peça: ");
+                    System.out.print("digite o nome da peça: ");
                     String novoNomePeça = scanner.nextLine();
                     
                     // Salva os dados nos vetores paralelos, na próxima posição livre
@@ -69,45 +71,45 @@ public class Finalprojet {
                     // Atualiza o contador
                     totalPeçasCadastradas++;
                     
-                    System.out.println("Peça '" + novoNomePeça + "' cadastrada com sucesso!");
+                    System.out.println("peça '" + novoNomePeça + "' cadastrada.");
                     break; // Termina o 'case 1'
 
                 // --- CASO 2: Cadastrar Serviço ---
                 case 2:
-                    System.out.println("--- 2. Cadastrar Serviço ---");
+                    System.out.println("--- 2. cadastrar serviço ---");
                     
                     // REGRA: "Não pode cadastrar serviço sem alguma peça utilizada"
                     if (totalPeçasCadastradas == 0) {
-                        System.out.println("!! ERRO: Cadastre pelo menos uma PEÇA antes de cadastrar um serviço.");
+                        System.out.println("ERRO: Cadastre pelo menos uma peça antes de cadastrar um serviço.");
                         break; // Volta ao menu
                     }
                     
                     // Verifica se o vetor de serviços está cheio
                     if (totalServiçosCadastrados >= MAX_ITENS) {
-                        System.out.println("!! ERRO: Limite máximo de serviços atingido!");
+                        System.out.println("erro: Limite máximo de serviços atingido!");
                         break;
                     }
 
-                    System.out.print("Digite o código do serviço: ");
+                    System.out.print("digite o código do serviço: ");
                     int novoCodigoServ = scanner.nextInt();
                     scanner.nextLine();
                     
-                    System.out.print("Digite a descrição: ");
+                    System.out.print("digite a descrição: ");
                     String novaDescServ = scanner.nextLine();
                     
-                    System.out.print("Digite o valor: ");
+                    System.out.print("digite o valor: ");
                     double novoValorServ = scanner.nextDouble();
                     scanner.nextLine();
 
                     // REGRA: "Ao cadastrar um serviço deve-se exibir as peças cadastradas"
-                    System.out.println("Peças cadastradas (Escolha uma):");
+                    System.out.println("peças cadastradas (escolha uma):");
                     
                     // ESTRUTURA DE REPETIÇÃO 'for' para mostrar as peças
                     for (int i = 0; i < totalPeçasCadastradas; i++) {
                         System.out.println("  -> Cód: " + peçasCodigos[i] + " | Nome: " + peçasNomes[i]);
                     }
                     
-                    System.out.print("Digite o CÓDIGO da peça utilizada: ");
+                    System.out.print("Digite o codigo da peça utilizada: ");
                     int peçaCodigoEscolhido = scanner.nextInt();
                     scanner.nextLine();
 
@@ -134,10 +136,10 @@ public class Finalprojet {
                         
                         // Atualiza o contador de serviços
                         totalServiçosCadastrados++;
-                        System.out.println("Serviço cadastrado com sucesso!");
+                        System.out.println("serviço cadastrado com sucesso!");
                     } else {
                         // FALHA!
-                        System.out.println("!! ERRO: Peça com código " + peçaCodigoEscolhido + " não encontrada. Serviço NÃO cadastrado.");
+                        System.out.println("Erro: Peça com código " + peçaCodigoEscolhido + " não encontrada. Serviço NÃO cadastrado.");
                     }
                     break; // Termina o 'case 2'
                     
