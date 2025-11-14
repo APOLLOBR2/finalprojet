@@ -11,20 +11,20 @@ public class Finalprojet {
         // --- 1. Definição da Estrutura de Dados ---
         
         // Definimos um limite máximo de itens que podemos cadastrar
-        final int MAX_ITENS = 100;
+        final int limite_item = 100;
 
         // Vetores paralelos para PEÇAS
         // A Peça na posição [i] terá seu código em peçasCodigos[i] e nome em peçasNomes[i]
-        int[] peçasCodigos = new int[MAX_ITENS];
-        String[] peçasNomes = new String[MAX_ITENS];
+        int[] peçasCodigos = new int[limite_item];
+        String[] peçasNomes = new String[limite_item];
         int totalPeçasCadastradas = 0; // Contador de quantas peças já temos
 
         // Vetores paralelos para SERVIÇOS
-        int[] serviçosCodigos = new int[MAX_ITENS];
-        String[] serviçosDescricoes = new String[MAX_ITENS];
-        double[] serviçosValores = new double[MAX_ITENS];
+        int[] serviçosCodigos = new int[limite_item];
+        String[] serviçosDescricoes = new String[limite_item];
+        double[] serviçosValores = new double[limite_item];
         // Esta é a "chave estrangeira": armazena o CÓDIGO da peça usada
-        int[] serviçosPeçaCodigo = new int[MAX_ITENS];
+        int[] serviçosPeçaCodigo = new int[limite_item];
         int totalServiçosCadastrados = 0; // Contador de serviços
 
         // --- 2. Ferramentas Essenciais ---
@@ -52,7 +52,7 @@ public class Finalprojet {
                     System.out.println("--- 1. cadastrar peça ---");
                     
                     // Verifica se o vetor está cheio
-                    if (totalPeçasCadastradas >= MAX_ITENS) {
+                    if (totalPeçasCadastradas >= limite_item) {
                         System.out.println("muita peça atingida");
                         break;
                     }
@@ -85,7 +85,7 @@ public class Finalprojet {
                     }
                     
                     // Verifica se o vetor de serviços está cheio
-                    if (totalServiçosCadastrados >= MAX_ITENS) {
+                    if (totalServiçosCadastrados >= limite_item) {
                         System.out.println("erro: Limite máximo de serviços atingido!");
                         break;
                     }
